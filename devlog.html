@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>開発日記 | コロコロボールゲーム</title>
+<meta name="description" content="コロコロボールゲームの開発日記。マルチプレイ、新ステージ、設定機能など">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'UDKyokasho';font-weight:400;src:local('UD Digital Kyokasho NP-R'),local('UD デジタル 教科書体 NP-R')}
+@font-face{font-family:'UDKyokasho';font-weight:700;src:local('UD Digital Kyokasho NP-B'),local('UD デジタル 教科書体 NP-B')}
+:root{--bg:#f5f6fb;--ink:#0b1020;--blue:#4f46ff;--cyan:#22d3ee;--pink:#ff6bd6;--line:rgba(11,16,32,.09);--mute:#5b6379;--grad:linear-gradient(135deg,#4f46ff,#22d3ee)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-weight:700;font-family:'UDKyokasho','UD デジタル 教科書体 NP-R','UD Digital Kyokasho NP-R','Klee One',serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.disp{font-weight:700;letter-spacing:0;line-height:1.25}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+#loader{position:fixed;inset:0;z-index:50;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;transition:opacity .6s,visibility .6s}
+#loader .dot{width:3rem;height:3rem;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+header{position:sticky;top:.75rem;z-index:40;margin:.75rem auto 0;width:calc(100% - 1.5rem);max-width:70rem;background:rgba(255,255,255,.7);backdrop-filter:blur(16px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 30px rgba(11,16,32,.08);border-radius:999px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem .6rem .55rem 1.2rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-size:1.05rem}
+.dot{width:1.4rem;height:1.4rem;border-radius:50%;flex:none;background:radial-gradient(circle at 30% 28%,#fff 0 12%,transparent 13%),var(--grad);box-shadow:0 4px 12px rgba(79,70,255,.4)}
+nav{display:none;gap:.25rem;font-weight:700;font-size:.88rem}
+nav a{text-decoration:none;padding:.4rem .85rem;border-radius:999px;color:var(--mute);transition:background .2s,color .2s}
+nav a:hover{background:rgba(79,70,255,.08);color:var(--blue)}
+nav a[aria-current]{background:var(--ink);color:#fff}
+@media(min-width:960px){nav{display:flex}}
+
+.btn{color:var(--ink);display:inline-block;text-decoration:none;font-weight:700;padding:.85rem 1.6rem;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px rgba(11,16,32,.05);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,16,32,.12)}
+.btn.main{background:var(--grad);color:#fff;border:0;box-shadow:0 10px 26px rgba(79,70,255,.35)}
+.btn.ink{background:var(--ink);color:#fff;border:0}
+.btn.sm{padding:.55rem 1.2rem;font-size:.88rem}
+
+.hero{position:relative;overflow:hidden;padding:5rem 0 9rem;background:radial-gradient(40rem 26rem at 85% 10%,rgba(34,211,238,.35),transparent 70%),radial-gradient(36rem 26rem at 10% 90%,rgba(255,107,214,.25),transparent 70%),radial-gradient(34rem 24rem at 50% 0,rgba(79,70,255,.22),transparent 70%)}
+.hero h1{font-size:clamp(2.8rem,11vw,7.5rem);margin:.8rem 0 1.5rem;letter-spacing:0;line-height:1.1}
+.hero .lead{max-width:34rem;color:var(--mute);margin-bottom:2rem}
+.hero .by{display:inline-block;font-weight:700;font-size:.8rem;padding:.25rem .9rem;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid var(--line);color:var(--blue)}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.track{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--grad);opacity:.8}
+.ball{position:absolute;bottom:6px;left:-4rem;width:3.5rem;height:3.5rem;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0 9%,transparent 10%),radial-gradient(circle at 35% 30%,#a5b4ff,var(--blue) 60%,#1b1590);box-shadow:0 14px 24px rgba(79,70,255,.4);animation:roll 9s linear infinite}
+.ball::after{content:none}
+@keyframes roll{to{transform:translateX(calc(100vw + 8rem)) rotate(900deg)}}
+
+section{padding:5rem 0}
+.sec-h{margin-bottom:2.5rem}
+.sec-h h2{font-size:clamp(1.8rem,5vw,2.8rem)}
+.sec-h p{color:var(--mute)}
+
+.rows{list-style:none;padding:0;display:grid;gap:1rem}
+.rows li{display:block;padding:1.8rem;background:#fff;border:1px solid var(--line);border-radius:1.5rem;box-shadow:0 1px 2px rgba(11,16,32,.04)}
+.rows h3{font-size:1.15rem;margin-bottom:.4rem}
+.rows p{color:var(--mute);font-size:.93rem}
+.rows li:first-child{background:var(--grad);color:#fff;border:0}
+.rows li:first-child p{color:rgba(255,255,255,.88)}
+@media(min-width:760px){.rows{grid-template-columns:repeat(3,1fr)}.rows li:first-child{grid-column:span 2}.rows li:nth-child(4){grid-column:span 2}}
+
+.dark{background:var(--ink);color:#fff;margin:0 .75rem;border-radius:2rem;padding:4.5rem 0;background-image:radial-gradient(30rem 20rem at 100% 0,rgba(79,70,255,.35),transparent 70%)}
+.dark .sec-h p{color:#a9b2cc}
+.steps{display:grid;gap:1rem;align-items:end}
+.step{padding:1.6rem;border-radius:1.4rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.step b{font-weight:700;font-size:1.2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{margin:.3rem 0 .5rem}
+.step p{color:#c3cbe2;font-size:.9rem}
+.step.go{background:var(--grad);border:0;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.step.go p{color:#fff}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}.s1{min-height:11rem}.s2{min-height:15rem}.s3,.step.go{min-height:19rem}}
+
+.pads{display:grid;gap:1rem}
+@media(min-width:760px){.pads{grid-template-columns:repeat(3,1fr)}}
+.pad{background:#fff;border:1px solid var(--line);border-radius:1.5rem;padding:1.8rem}
+.pad h3{margin:1.2rem 0 .3rem}
+.pad p{color:var(--mute);font-size:.92rem}
+.keys{display:grid;grid-template-columns:repeat(3,3rem);gap:.4rem}
+.k{display:grid;place-items:center;height:3rem;border-radius:.8rem;background:var(--bg);border:1px solid var(--line);box-shadow:0 3px 0 rgba(11,16,32,.12);font-weight:700}
+.keys .u{grid-column:2}
+.phone{width:4rem;height:6.4rem;border:3px solid var(--ink);border-radius:1.1rem;display:grid;place-items:center}
+.phone .dot{width:1.6rem;height:1.6rem}
+
+.news{list-style:none;padding:0}
+.news li{display:grid;gap:.3rem 1.5rem;padding:1.3rem 0;border-top:1px solid rgba(255,255,255,.12)}
+.news time{font-weight:700;color:#a9b2cc}
+.news h3{font-size:1.1rem}
+.news p{font-size:.92rem;color:#a9b2cc}
+.tag{font-size:.75rem;font-weight:700;padding:.1rem .9rem;border-radius:999px;height:fit-content;width:fit-content;background:rgba(79,70,255,.12);color:var(--blue);border:0}
+.dark .tag{background:rgba(34,211,238,.15);color:var(--cyan)}
+@media(min-width:760px){.news li{grid-template-columns:8rem 1fr auto}}
+.more{margin-top:2rem}
+
+details{background:#fff;border:1px solid var(--line);border-radius:1.2rem;padding:1.1rem 1.4rem;margin-bottom:.7rem}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--blue)}
+details[open] summary::after{content:"2"}
+details p{margin-top:.6rem;color:var(--mute)}
+
+.crumb{font-size:.85rem;color:var(--mute)}
+.post{max-width:44rem;background:#fff;border:1px solid var(--line);border-radius:1.75rem;padding:2rem;margin-bottom:2rem;box-shadow:0 10px 30px rgba(11,16,32,.05)}
+.post .meta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;font-weight:700;color:var(--mute);font-size:.9rem}
+.post h2{font-size:clamp(1.5rem,4vw,2rem);margin:.6rem 0 1.2rem}
+.post p{margin-bottom:1rem}
+.point{background:var(--bg);border-radius:1.1rem;padding:1.1rem 1.3rem;margin:1.5rem 0}
+.point b{display:block;margin-bottom:.3rem}
+.point ul{padding-left:1.2rem}
+.post .by{margin-top:1.5rem;font-size:.85rem;color:var(--mute)}
+
+footer{background:var(--ink);color:#a9b2cc;padding:3rem 0;font-size:.9rem;margin-top:3rem;border-radius:2rem 2rem 0 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;justify-content:space-between;align-items:center}
+footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+footer a{text-decoration:none;color:#fff}
+footer a:hover{text-decoration:underline}
+
+a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.ball,#loader .dot{animation:none}.ball{left:10%}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="index.html" class="logo disp"><span class="dot"></span>コロコロボールゲーム</a>
+    <nav aria-label="メインメニュー">
+      <a href="index.html#features">特徴</a>
+      <a href="index.html#levels">ステージ</a>
+      <a href="index.html#controls">操作方法</a>
+      <a href="index.html#news">ニュース</a>
+      <a href="devlog.html" aria-current="page">開発日記</a>
+      <a href="index.html#faq">よくある質問</a>
+    </nav>
+    <a href="ver.2.01.html" target="_blank" class="btn main sm">今すぐプレイ</a>
+  </div>
+</header>
+
+<main>
+<div class="hero" style="padding-bottom:6rem">
+  <div class="wrap">
+    <nav class="crumb" style="display:block" aria-label="パンくずリスト"><a href="index.html">トップ</a> ＞ 開発日記</nav>
+    <h1 class="disp" style="font-size:clamp(2.6rem,9vw,6rem)">開発日記</h1>
+    <p class="lead">コロコロボールゲームができるまでの舞台裏をお届けします。</p>
+  </div>
+  <div class="track" aria-hidden="true"><div class="ball"></div></div>
+</div>
+
+<section>
+  <div class="wrap">
+    <article class="post">
+      <div class="meta"><time datetime="2026-12-08">2026.12.08</time><span class="tag">サイト整備</span></div>
+      <h2 class="disp">公式サイトをリニューアルしました</h2>
+      <p>こんにちは、PROGRAMMING0510です。今日はゲームそのものではなく、公式サイトのお話です。</p>
+      <p>よくある質問と開発日記を追加しました。</p>
+      <p>開発日記では、ゲームの開発過程や改善点についてお伝えします。</p>
+      <div class="point">
+        <b>今回のポイント</b>
+        <ul><li>サイトをリニューアル</li><li>デザインの改善・操作方法・よくある質問を追加</li></ul>
+      </div>
+      <p><b>次は、もっと遊びやすくなる改善を進めていきます。</b></p>
+      <p class="by">書いた人：PROGRAMMING0510</p>
+    </article>
+    <a href="index.html" class="btn">トップページへ戻る</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="disp" style="color:#fff;font-size:1.2rem">コロコロボールゲーム</span>
+    <div class="links">
+      <a href="ver.2.01.html" target="_blank">ゲームをプレイ</a>
+      <a href="index.html">トップ</a>
+      <a href="index.html#news">ニュース</a>
+      <a href="devlog.html">開発日記</a>
+      <a href="index.html#faq">よくある質問</a>
+    </div>
+    <div><p>&copy; 2026 PROGRAMMING0510. All rights reserved.</p><p>無断転載・コピーを禁じます。</p></div>
+  </div>
+</footer>
+</body>
+</html>
