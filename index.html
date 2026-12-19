@@ -116,6 +116,15 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
 footer a{text-decoration:none;color:#fff}
 footer a:hover{text-decoration:underline}
 
+.ny{background:var(--grad);color:#fff;border-radius:2rem;padding:2.5rem 1.8rem;box-shadow:0 20px 50px rgba(79,70,255,.3);margin-top:2.5rem}
+.ny .lbl{display:inline-block;font-size:.8rem;padding:.1rem .9rem;border-radius:999px;background:rgba(255,255,255,.22)}
+.ny h2{font-size:clamp(1.8rem,5vw,2.8rem);margin:.6rem 0}
+.cd{display:flex;gap:.6rem;margin:1.5rem 0;flex-wrap:wrap}
+.cd div{min-width:4.6rem;text-align:center;padding:.7rem .5rem;border-radius:1.1rem;background:rgba(255,255,255,.2)}
+.cd b{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd small{font-size:.75rem}
+.notice{margin:1rem auto 0;width:calc(100% - 1.5rem);max-width:70rem;text-align:center;font-size:.9rem;padding:.55rem 1rem;border-radius:999px;background:#fff4d6;border:1px solid #f3d98a;color:#6b4a00}
+.notice a{text-decoration:underline}
 a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.ball,#loader .dot{animation:none}.ball{left:10%}html{scroll-behavior:auto}}
 </style>
@@ -140,6 +149,7 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(-
 </header>
 
 <main id="top">
+<div class="notice" role="note">🔧 12月21日（月）にメンテナンスを実施します。<a href="#news">詳しくはこちら</a></div>
 <div class="hero">
   <div class="wrap">
     <p class="by">PRODUCTION PROGRAMMING0510</p>
@@ -153,6 +163,17 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(-
   </div>
   <div class="track" aria-hidden="true"><div class="ball"></div></div>
 </div>
+
+<section id="newyear" style="padding:0 0 1rem">
+  <div class="wrap">
+    <div class="ny">
+      <span class="lbl">🎍 イベントのご案内</span>
+      <h2 class="disp">年越しコロコロボールゲーム</h2>
+      <p>みんなでコロコロしながら新年を迎えよう！カウントダウン企画などを準備中です。詳細は決まり次第お知らせします。</p>
+      <div class="cta" style="margin-top:1.5rem"><a href="countdown.html" class="btn">⏱ カウントダウンへ</a><a href="#news" class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6)">ニュースを見る</a></div>
+    </div>
+  </div>
+</section>
 
 <section id="features">
   <div class="wrap">
@@ -207,6 +228,8 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(-
   <div class="wrap">
     <div class="sec-h"><h2 class="disp">最新ニュース &amp; アップデート</h2><p>ゲームの最新情報をお届けします</p></div>
     <ul class="news">
+      <li><time>2026.12.19</time><div><h3>12月21日（月）メンテナンス実施のお知らせ</h3><p>2026年12月21日（月）にメンテナンスを実施します。ご不便をおかけしますが、ご理解とご協力をお願いいたします。</p></div><span class="tag">メンテナンス</span></li>
+      <li><time>2026.12.19</time><div><h3>年越しコロコロボールゲームの案内を開始</h3><p>カウントダウン企画などを準備中です。詳細は決まり次第お知らせします。</p></div><span class="tag">イベント</span></li>
       <li><time>2026.11.23</time><div><h3>公式サイトをリニューアル</h3><p>操作方法・よくある質問を追加しました。</p></div><span class="tag">お知らせ</span></li>
       <li><time>2026.11.13</time><div><h3>プライバシーポリシー・利用規約・設定機能追加</h3><p>サウンド音量調整、操作感度、影のON/OFFなど5大設定機能を追加しました。</p></div><span class="tag">アップデート</span></li>
       <li><time>2026.11.12</time><div><h3>LV.6・LV.7 追加アップデート</h3><p>動く床やスピード床などの高難易度ギミックステージが追加されました。</p></div><span class="tag">新ステージ</span></li>
