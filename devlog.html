@@ -116,11 +116,70 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
 footer a{text-decoration:none;color:#fff}
 footer a:hover{text-decoration:underline}
 
+.ny{background:var(--grad);color:#fff;border-radius:2rem;padding:2.5rem 1.8rem;box-shadow:0 20px 50px rgba(79,70,255,.3);margin-top:2.5rem}
+.ny .lbl{display:inline-block;font-size:.8rem;padding:.1rem .9rem;border-radius:999px;background:rgba(255,255,255,.22)}
+.ny h2{font-size:clamp(1.8rem,5vw,2.8rem);margin:.6rem 0}
+.cd{display:flex;gap:.6rem;margin:1.5rem 0;flex-wrap:wrap}
+.cd div{min-width:4.6rem;text-align:center;padding:.7rem .5rem;border-radius:1.1rem;background:rgba(255,255,255,.2)}
+.cd b{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd small{font-size:.75rem}
+.notice{margin:1rem auto 0;width:calc(100% - 1.5rem);max-width:70rem;text-align:center;font-size:.9rem;padding:.55rem 1rem;border-radius:999px;background:#fff4d6;border:1px solid #f3d98a;color:#6b4a00}
+.notice a{text-decoration:underline}
 a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.ball,#loader .dot{animation:none}.ball{left:10%}html{scroll-behavior:auto}}
+
+/* 大晦日ver：紺の夜空と金 */
+:root{--bg:#f7f4ee;--blue:#a8231f;--cyan:#f0c55a;--grad:linear-gradient(135deg,#c4302b,#8f1420);--ink:#121a3a}
+.hero{background:linear-gradient(#0b1230,#25306a);color:#fff}
+.hero h1{text-shadow:0 4px 0 rgba(0,0,0,.3)}
+.hero .lead{color:#d7dcf2}
+.hero .by{color:#121a3a;background:#f0c55a}
+.season{font-size:clamp(1.3rem,4vw,2rem);color:#f0c55a;margin-top:1rem}
+.track{background:#f0c55a}
+.ball{background:radial-gradient(circle at 35% 30%,#ffd08a,#f58a12 60%,#b85600);box-shadow:none}
+.ball::after{content:"";position:absolute;top:-5px;left:40%;width:1rem;height:.55rem;background:#3f8f3a;border-radius:100% 0}
+.moon{position:absolute;right:8%;top:3rem;width:clamp(4rem,12vw,8rem);aspect-ratio:1;border-radius:50%;background:#fbe9a8;box-shadow:0 0 60px rgba(251,233,168,.5)}
+.flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(30px,48rem)}}
+.hero .wrap{position:relative}
+.dark{background-image:radial-gradient(30rem 20rem at 100% 0,rgba(196,48,43,.4),transparent 70%)}
+.btn.main{box-shadow:0 10px 26px rgba(168,35,31,.35)}
+.ny{box-shadow:0 20px 50px rgba(143,20,32,.3);border:3px solid #f0c55a}
+.ny .btn{color:#121a3a}
+.play{margin-top:1.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+button.btn{font:inherit;cursor:pointer}
+.play output{font-size:1.15rem}
+.only-new{display:none!important}
+/* お正月ver：初日の出 */
+body.shogatsu .hero{background:repeating-conic-gradient(from 0deg at 80% 100%,#fff7e6 0 6deg,#ffe3d6 6deg 12deg);color:var(--ink)}
+body.shogatsu .hero h1{text-shadow:none}
+body.shogatsu .hero .lead{color:#4a3b3b}
+body.shogatsu .season{color:#a8231f}
+body.shogatsu .moon{background:#d7332b;box-shadow:0 0 50px rgba(215,51,43,.4)}
+body.shogatsu .flake{background:#f29bb0;border-radius:100% 0;width:10px;height:10px;opacity:.9}
+body.shogatsu .track{background:#a8231f}
+body.shogatsu .only-old{display:none!important}
+body.shogatsu .only-new{display:revert!important}
+body.shogatsu div.only-new{display:flex!important}
+body.shogatsu li.only-new{display:grid!important}
+@media(prefers-reduced-motion:reduce){.flake{display:none}}
+/* 上のバーの後ろまで背景を広げる */
+main{margin-top:-5rem}
+.hero{padding-top:6rem}
+header{background:rgba(255,255,255,.92)}
+.notice{position:relative;z-index:1;margin-top:0;margin-bottom:3rem}
+.moon{top:11rem}
+.bar .btn{white-space:nowrap}
+.logo{white-space:nowrap}
+@media(max-width:480px){.logo{font-size:.85rem;gap:.4rem}.bar{gap:.5rem;padding-left:.8rem}}
+/* 開発日記ページ */
+.hero .crumb,.hero .crumb a{color:#d7dcf2;padding:0}
+body.shogatsu .hero .crumb,body.shogatsu .hero .crumb a{color:#4a3b3b}
 </style>
 </head>
 <body>
+
+<div id="loader"><div class="dot"></div><p class="disp">コロコロボールゲーム</p></div>
 
 <header>
   <div class="wrap bar">
@@ -137,11 +196,14 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(-
   </div>
 </header>
 
-<main>
+<main id="top">
 <div class="hero" style="padding-bottom:6rem">
+  <div class="notice" role="note"><span class="only-old">本日は大晦日！年越しコロコロボールゲーム開催中。</span><span class="only-new">あけましておめでとうございます！お正月イベント開催中。</span>　　　<a href="countdown.html">イベントへ</a></div>
+  <div class="moon" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="crumb" style="display:block" aria-label="パンくずリスト"><a href="index.html">トップ</a> ＞ 開発日記</nav>
-    <h1 class="disp" style="font-size:clamp(2.6rem,9vw,6rem)">開発日記</h1>
+    <h1 class="disp">開発日記</h1>
+    <p class="season"><span class="only-old">大晦日ver　今年もありがとう！</span><span class="only-new">お正月ver　謹賀新年 2027</span></p>
     <p class="lead">コロコロボールゲームができるまでの舞台裏をお届けします。</p>
   </div>
   <div class="track" aria-hidden="true"><div class="ball"></div></div>
@@ -162,7 +224,20 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(-
       <p><b>次は、もっと遊びやすくなる改善を進めていきます。</b></p>
       <p class="by">書いた人：PROGRAMMING0510</p>
     </article>
-    <a href="index.html" class="btn">トップページへ戻る</a>
+    <article class="post">
+       <div class="meta"><time datetime="2026-12-31">2026.12.31</time><span class="tag">イベント</span></div>
+       <h2 class="disp">年末年始イベント開催中</h2>
+       <p>こんにちは、PROGRAMMING0510です。もうすぐ2027年ですね！</p>
+       <p>年末年始イベントが開催中です！</p>
+       <p>カウントダウンやおみくじなど、さまざまなイベントが用意されています。</p>
+       <div class="point">
+         <b>今回のポイント</b>
+         <ul><li>年末年始イベントの開催</li><li>カウントダウンやおみくじなど</li></ul>
+       </div>
+       <p><b>一緒にカウントダウンで新年を迎えましょう！</b></p>
+       <p class="by">書いた人：PROGRAMMING0510</p>
+     </article>
+     <a href="index.html" class="btn">トップページへ戻る</a>
   </div>
 </section>
 </main>
@@ -172,13 +247,37 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(-
     <span class="disp" style="color:#fff;font-size:1.2rem">コロコロボールゲーム</span>
     <div class="links">
       <a href="ver.2.01.html" target="_blank">ゲームをプレイ</a>
-      <a href="index.html">トップ</a>
+      <a href="index.html#features">特徴</a>
+      <a href="index.html#levels">ステージ</a>
       <a href="index.html#news">ニュース</a>
       <a href="devlog.html">開発日記</a>
       <a href="index.html#faq">よくある質問</a>
     </div>
-    <div><p>&copy; 2026 PROGRAMMING0510. All rights reserved.</p><p>無断転載・コピーを禁じます。</p></div>
+    <div><p>&copy; 2026–2027 PROGRAMMING0510. All rights reserved.</p><p>無断転載・コピーを禁じます。</p></div>
   </div>
 </footer>
+
+<script>
+window.addEventListener('load',()=>{
+  const l=document.getElementById('loader');
+  setTimeout(()=>{l.style.opacity='0';l.style.visibility='hidden';},600);
+});
+(function(){
+  const newYear=new Date('2027-01-01T00:00:00+09:00');
+  const preview=new URLSearchParams(location.search).get('v'); // ?v=shogatsu か ?v=omisoka で確認
+  function tick(){
+    document.body.classList.toggle('shogatsu', preview ? preview==='shogatsu' : Date.now()>=newYear);
+  }
+  tick(); setInterval(tick,1000);
+  const hero=document.querySelector('.hero');
+  for(let i=0;i<30;i++){
+    const f=document.createElement('span'); f.className='flake'; f.setAttribute('aria-hidden','true');
+    f.style.left=Math.random()*97+'%';
+    f.style.animationDuration=7+Math.random()*8+'s';
+    f.style.animationDelay=-Math.random()*12+'s';
+    hero.appendChild(f);
+  }
+})();
+</script>
 </body>
 </html>
