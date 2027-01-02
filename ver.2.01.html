@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<script>
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>コロコロボールゲーム</title>
@@ -72,15 +75,6 @@ p {
     background: #f0f0f0;
     transform: translateY(-2px);
     box-shadow: 0 6px 14px rgba(0,0,0,0.15);
-}
-
-.btn:disabled, .btn:disabled:hover {
-    background: #e0e0e0;
-    color: #9e9e9e;
-    border-color: #bdbdbd;
-    box-shadow: none;
-    transform: none;
-    cursor: not-allowed;
 }
 
 .btn:active {
@@ -354,7 +348,6 @@ p {
 #label-2p { left: 25%; transform: translateX(-50%); color: #ff4081; }
 #label-1p { right: 25%; transform: translateX(50%); color: #2196f3; }
 
-/* ---- オンライン対戦 ---- */
 .online-sec {
     display: flex;
     flex-direction: column;
@@ -495,7 +488,6 @@ p {
 
 <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
 <script src="https://unpkg.com/cannon@0.6.2/build/cannon.min.js"></script>
-
 </head>
 <body>
 
@@ -506,14 +498,12 @@ p {
 
 <div id="opening-screen" class="overlay hidden">
     <h1>コロコロボールゲーム</h1>
-    <p style="margin-bottom: 15px;">Ⓒ PROGRAMMING0510</p>
-    <p><ver class="Special">ver.2.01</ver></p>
-    <p class="campaign-banner" style="font-size: 14px; padding: 8px 14px;">📢 オンライン対戦サービス終了のお知らせ<br><span style="font-size: 12px; font-weight: normal;">詳しくは「ニュース」をご覧ください</span></p>
+    <p style="margin-bottom: 15px;">PROGRAMMING0510</p>
+    <p>ver.2.10</p>
     
     <div style="display: flex; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; justify-content: center;">
         <button class="btn" onclick="startSingleMode()">1P ソロプレイ</button>
         <button class="btn" onclick="startMultiMode()">マルチプレイ</button>
-        <button class="btn" disabled title="オンライン対戦サービスは終了しました">🌐 オンライン対戦</button>
     </div>
     
     <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 600px;">
@@ -727,9 +717,9 @@ p {
     <p>過去のアップデート情報や最新情報をお知らせします</p>
     <div class="news-box">
         <div class="news-item">
-            <div class="news-date">2026.12.01</div>
-            <div class="news-title">&lt;重要&gt; オンライン対戦サービス終了のお知らせ</div>
-            <div class="news-text">誠に勝手ながら、12月1日をもってオンライン対戦サービスを終了することとなりました。 サービス終了の理由:オンライン対戦により、コロコロボールゲームのプレイが不安定になるため。　長らくのご利用ありがとうございました。ソロプレイおよび同じ画面でのマルチプレイは引き続きお楽しみいただけます。</div>
+            <div class="news-date">2027.1.2</div>
+            <div class="news-title">&lt;アップデート&gt; ver.2.10アップデート！</div>
+            <div class="news-text">実績・ログインボーナスの追加</div>
         </div>
         <div class="news-item">
             <div class="news-date">2026.11.19</div>
@@ -773,12 +763,11 @@ p {
 <div id="online-screen" class="overlay hidden">
     <div id="online-menu" class="online-sec">
         <h1>オンライン対戦</h1>
-        <p class="campaign-banner" style="font-size: 14px; padding: 8px 14px;">📢 オンライン対戦サービスは終了することとなりました。<br>ご利用ありがとうございました。</p>
         <p>ルームを作ってコードを相手に伝えるか、相手のコードを入力して参加します。<br>先にゴールした方の勝ちです。（矢印キーで操作）</p>
-        <button class="btn" disabled>ルームを作る</button>
+        <button class="btn" onclick="onlineCreateRoom()">ルームを作る</button>
         <div class="online-join-row">
-            <input id="online-code-input" type="text" disabled maxlength="5" placeholder="コード" autocomplete="off" autocapitalize="characters" spellcheck="false" oninput="this.value = this.value.toUpperCase()">
-            <button class="btn" disabled>参加する</button>
+            <input id="online-code-input" type="text" maxlength="5" placeholder="コード" autocomplete="off" autocapitalize="characters" spellcheck="false" oninput="this.value = this.value.toUpperCase()">
+            <button class="btn" onclick="onlineJoinRoom()">参加する</button>
         </div>
         <p id="online-msg"></p>
         <button class="btn" style="font-size: 16px;" onclick="onlineLeave()">◀ タイトルに戻る</button>
@@ -1356,8 +1345,6 @@ const _0x2d061a=_0x33b5;(function(_0x26b35c,_0x32d47c){const _0x271eb3={_0x59051
     };
 
     window.onlineCreateRoom = () => {
-        setMsg('オンライン対戦サービスは終了しました。');
-        return;
         if (!ensureLib()) return;
         resetNet();
         net.isHost = true;
@@ -1374,8 +1361,6 @@ const _0x2d061a=_0x33b5;(function(_0x26b35c,_0x32d47c){const _0x271eb3={_0x59051
     };
 
     window.onlineJoinRoom = () => {
-        setMsg('オンライン対戦サービスは終了しました。');
-        return;
         if (!ensureLib()) return;
         const code = $('online-code-input').value.trim().toUpperCase();
         if (code.length !== CODE_LENGTH || Array.from(code).some((ch) => !CODE_CHARS.includes(ch))) {
@@ -1991,5 +1976,407 @@ const _0x2d061a=_0x33b5;(function(_0x26b35c,_0x32d47c){const _0x271eb3={_0x59051
 
 function _0x3bdb(_0x11c62d,_0x3ee005){_0x11c62d=_0x11c62d-0x1a2;const _0x578970=_0x381c();let _0x316f46=_0x578970[_0x11c62d];return _0x316f46;}(function(_0x158cfc,_0x4188df){const _0xfd6f54=_0x3bdb,_0x15d26f=_0x158cfc();while(!![]){try{const _0x1d3671=-parseInt(_0xfd6f54(0x244))/0x1*(parseInt(_0xfd6f54(0x22d))/0x2)+parseInt(_0xfd6f54(0x222))/0x3+-parseInt(_0xfd6f54(0x1f1))/0x4*(-parseInt(_0xfd6f54(0x1f8))/0x5)+-parseInt(_0xfd6f54(0x221))/0x6+parseInt(_0xfd6f54(0x233))/0x7+-parseInt(_0xfd6f54(0x1ac))/0x8*(-parseInt(_0xfd6f54(0x21e))/0x9)+parseInt(_0xfd6f54(0x238))/0xa;if(_0x1d3671===_0x4188df)break;else _0x15d26f['push'](_0x15d26f['shift']());}catch(_0xa302c2){_0x15d26f['push'](_0x15d26f['shift']());}}}(_0x381c,0x2cf95));function _0x381c(){const _0x137c2b=['kYMXI','GmnEp','#af52de','velocity','dev-zero','fillRect','cssText','dev-balls','ErbCC','Itzgf','min','onclick','now','#0072ff','次にレベルを始めるときからボールに反映されます（','oXtBy','stopPropagation','CanvasTexture','push','KeyD','keys','パスワードが違います（','createLinearGradient','btn\x20dev-ball','setHex','#e3f2fd','OlMxR','style','key','dataset','.dev-add','getContext','#1a237e','code','dev-coin','8tDYKeh','length','INPUT','WXkfW','needsUpdate','#ff3b30','constructor','127680mEMsPS','undefined','tagName','HabCz','rXjhQ','error','shKMs','game-ui','dev-add-custom','通常のボールです','slice','dev-pass-screen','stringify','dev-pass-ok','parse','dev-pass-msg','#00c6ff','value',';\x22></span>','OFF','WeQpb','TAFNS','querySelectorAll','cos','zqapq','(((.+)+)+)+$','map','width','hidden','floor','獲得コイン:\x200（開発者モード）','home-screen','onlineCancelRoom','NSCod','appendChild','addEventListener','search','/5）','63hMKsBw','abs','next-level-btn','1361934bRNofF','132885aLtWmS','borderColor','setHours','focus','dev-level','shiftKey','add','dev-test','button','#e91e63','target','76KIzGkI','wRcWx','dev-ball-status','class','Mdmcp','canvas','997892KxvzAz','nuryJ','🛠\x20開発者メニューへ','remove','repeat','645180VDEsfu','setItem','#ff5f6d','textContent','innerHTML','Enter','set','#34c759','concat','innerText','TEST\x20COURSE','height','6402QXlpQk','forEach','TVElt','click','angularVelocity','euxaI','function','createElement','yreuj','className','off','addColorStop','getItem','onlineCreateRoom','clear-screen','ZYiCt','metaKey','tjqLo','#00c7ff','#ffffff','color','402328mroDGI','onlineJoinRoom','🌅\x20ゆうやけ','.dev-ball','onlineLeave','amp','#7b1fa2','試行回数の上限です。ページを読み込み直してください','keydown','speed','corocoro_dev_v2','ctrlKey','kZIWt','getElementById','dev0510','#ffcc00','reward-coin-text','classList','apply','🌈\x20にじ','dev-menu-screen','toString','altKey','font-size:13px;\x20padding:6px\x2012px;','dfgOv','#333333','dev-coin-input','linear-gradient(90deg,','eVgmF','dev-pass-cancel','rRnvP','dev-pass-input','JmXee','<span\x20class=\x22preview-ball\x22\x20style=\x22display:inline-block;\x20vertical-align:middle;\x20width:22px;\x20height:22px;\x20margin:0\x206px\x200\x200;\x20background:'];_0x381c=function(){return _0x137c2b;};return _0x381c();}const _0x4ac608=(function(){let _0x4602ce=!![];return function(_0x5d1770,_0x5742be){const _0x5ba296=_0x4602ce?function(){const _0x29fff1=_0x3bdb;if(_0x5742be){const _0x511438=_0x5742be[_0x29fff1(0x1be)](_0x5d1770,arguments);return _0x5742be=null,_0x511438;}}:function(){};return _0x4602ce=![],_0x5ba296;};}()),_0x316f46=_0x4ac608(this,function(){const _0xdef77=_0x3bdb;return _0x316f46[_0xdef77(0x1c1)]()['search'](_0xdef77(0x211))[_0xdef77(0x1c1)]()[_0xdef77(0x1f7)](_0x316f46)[_0xdef77(0x21c)](_0xdef77(0x211));});_0x316f46(),((()=>{const _0x587eec=_0x3bdb,_0x5338b4=_0x587eec(0x1ba),_0x2c8016=_0x587eec(0x1b6),_0x54263e={'rainbow':[_0x587eec(0x1f6),_0x587eec(0x1bb),_0x587eec(0x23f),_0x587eec(0x1a9),_0x587eec(0x1d0),'#ff3b30'],'sunset':[_0x587eec(0x23a),'#ffc371',_0x587eec(0x23a)],'ocean':[_0x587eec(0x208),_0x587eec(0x1db),_0x587eec(0x208)],'galaxy':[_0x587eec(0x1ee),_0x587eec(0x22b),_0x587eec(0x1b2),_0x587eec(0x1ee)]},_0xebd589={'rainbow':_0x587eec(0x1bf),'sunset':_0x587eec(0x1ae),'ocean':'🌊\x20うみ','galaxy':'🌌\x20ぎんが'},_0x295f94=_0x2a3eb8=>document[_0x587eec(0x1b9)](_0x2a3eb8),_0x180221=_0x275c55=>_0x295f94(_0x275c55)[_0x587eec(0x1bd)]['contains'](_0x587eec(0x214)),_0xd0bd11=_0x369d5a=>_0x295f94(_0x369d5a)[_0x587eec(0x1bd)][_0x587eec(0x236)](_0x587eec(0x214)),_0x2513e4=_0x53b699=>_0x295f94(_0x53b699)[_0x587eec(0x1bd)][_0x587eec(0x228)]('hidden');let _0x4b1788=![],_0x2dbee2=0x0,_0x3d8ca9=![],_0x48f68f=0x0,_0x4ccc16=[],_0x1af47e=null,_0x3c5503='',_0x13c5f8=![],_0x2d8170=null;try{_0x2d8170=JSON[_0x587eec(0x206)](localStorage[_0x587eec(0x1a3)](_0x2c8016)||'{}')['ball']||null;}catch(_0x3a5af5){if('JmXee'!==_0x587eec(0x1cc)){const _0x54b23f=new _0x5148c7();return _0x54b23f[_0x587eec(0x224)](0x0,0x0,0x0,0x0),_0x54b23f>=new _0x5cd9bd(0x7ea,0xa,0xf)&&_0x54b23f<new _0x2a3a17(0x7ea,0xb,0x2);}else _0x2d8170=null;}if(!_0x54263e[_0x2d8170])_0x2d8170=null;[_0x587eec(0x1a4),_0x587eec(0x1ad)][_0x587eec(0x245)](_0x2956a4=>{const _0x6da94b=_0x587eec,_0x3f48cc=window[_0x2956a4];if(typeof _0x3f48cc===_0x6da94b(0x24a))window[_0x2956a4]=function(..._0x18c36d){const _0x25536c=_0x6da94b;return _0x13c5f8=!![],_0x3f48cc[_0x25536c(0x1be)](this,_0x18c36d);};}),[_0x587eec(0x218),_0x587eec(0x1b0)][_0x587eec(0x245)](_0x699355=>{const _0x2f5cf1=_0x587eec,_0x36671e=window[_0x699355];if(typeof _0x36671e===_0x2f5cf1(0x24a))window[_0x699355]=function(..._0xca4a8d){const _0x5c3395=_0x2f5cf1;return _0x13c5f8=![],_0x36671e[_0x5c3395(0x1be)](this,_0xca4a8d);};});const _0xc164d=()=>{const _0x4ea4f1=_0x587eec;if(_0x4ea4f1(0x1c4)===_0x4ea4f1(0x234)){if(_0x51f598&&!_0x413ea3(_0x4ea4f1(0x1ff)))_0x59ab17=_0x2a9c00;return _0x26307b['apply'](this,_0x4bd462);}else{const _0x277dac=new Date();return _0x277dac[_0x4ea4f1(0x224)](0x0,0x0,0x0,0x0),_0x277dac>=new Date(0x7ea,0xa,0xf)&&_0x277dac<new Date(0x7ea,0xb,0x2);}};function _0x375a8d(_0x4b625a){const _0x55414f=_0x587eec;_0x4b625a=Math['trunc'](Number(_0x4b625a));if(!Number['isFinite'](_0x4b625a)||_0x4b625a<=0x0)return;if(_0xc164d())_0x4b625a=Math[_0x55414f(0x215)](_0x4b625a/0x4);playerCoins=Math[_0x55414f(0x1d8)](0x3b9ac9ff,playerCoins+_0x4b625a*(_0xc164d()?0x1:0x1)),saveGameData(),updateCoinUI(),_0x24078e();}const _0xc2af60=_0x20311a=>_0x587eec(0x1c7)+_0x54263e[_0x20311a]['join'](',')+')';function _0x46ce49(_0x4b1b13){const _0x396c41=_0x587eec,_0x3cc9ab=document[_0x396c41(0x24b)](_0x396c41(0x232));_0x3cc9ab[_0x396c41(0x213)]=0x200,_0x3cc9ab[_0x396c41(0x243)]=0x100;const _0x23055c=_0x3cc9ab[_0x396c41(0x1ed)]('2d'),_0x58ade1=_0x23055c[_0x396c41(0x1e4)](0x0,0x0,0x200,0x0);return _0x54263e[_0x4b1b13][_0x396c41(0x245)]((_0x4b6c1a,_0x5007a7,_0x5ee09e)=>_0x58ade1[_0x396c41(0x1a2)](_0x5007a7/(_0x5ee09e[_0x396c41(0x1f2)]-0x1),_0x4b6c1a)),_0x23055c['fillStyle']=_0x58ade1,_0x23055c[_0x396c41(0x1d3)](0x0,0x0,0x200,0x100),new THREE[(_0x396c41(0x1df))](_0x3cc9ab);}function _0x51ac38(){const _0x4755d2=_0x587eec;if(typeof ballMesh===_0x4755d2(0x1f9)||!ballMesh||typeof THREE==='undefined')return;const _0x554f9c=ballMesh['material'];_0x4b1788&&_0x2d8170?(_0x3c5503!==_0x2d8170&&(_0x1af47e=_0x46ce49(_0x2d8170),_0x3c5503=_0x2d8170),_0x554f9c[_0x4755d2(0x212)]=_0x1af47e,_0x554f9c[_0x4755d2(0x1ab)][_0x4755d2(0x1e6)](0xffffff)):'kZIWt'!==_0x4755d2(0x1b8)?_0x46b020():(_0x554f9c['map']=null,_0x554f9c[_0x4755d2(0x1ab)][_0x4755d2(0x1e6)](selectedBallColor1)),_0x554f9c[_0x4755d2(0x1f5)]=!![];}const _0xef5a71=createBalls;createBalls=function(..._0x3a4871){const _0x2add33=_0x587eec,_0x581845=_0xef5a71['apply'](this,_0x3a4871);try{_0x51ac38();}catch(_0x53313b){console[_0x2add33(0x1fd)](_0x53313b);}return _0x581845;};function _0x28e24f(_0x4321d6){const _0x1808ad=_0x587eec;if(_0x1808ad(0x1c8)===_0x1808ad(0x1e8))_0x37a21e[_0x1808ad(0x212)]=null,_0x2af570[_0x1808ad(0x1ab)][_0x1808ad(0x1e6)](_0x3142f1);else{_0x2d8170=_0x4321d6;try{localStorage[_0x1808ad(0x239)](_0x2c8016,JSON[_0x1808ad(0x204)]({'ball':_0x4321d6}));}catch(_0x192bbe){}_0x24078e();}}const _0x59b20e=(_0x4c9ef7,_0x4cb72e,_0x354e89,_0x3c18f8,_0x23dae2,_0x4cefac,_0x1bbe98,_0x511748)=>createBox(_0x4c9ef7,_0x4cb72e,_0x354e89,_0x3c18f8,_0x23dae2,_0x4cefac,_0x1bbe98,_0x511748),_0xc61e69=(_0x2a1cf9,_0x464983,_0x191c6a,_0x11cd18)=>_0x59b20e(0x0,-0.5,(_0x2a1cf9+_0x464983)/0x2,_0x191c6a,0x1,Math[_0x587eec(0x21f)](_0x2a1cf9-_0x464983),_0x11cd18),_0x4442eb=(_0x55a495,_0x2da33d,_0x119c82)=>{const _0x1f4898=_0x587eec;_0x1f4898(0x1ca)===_0x1f4898(0x1ca)?(_0xc61e69(_0x55a495,_0x2da33d,_0x119c82,0xffeb3b),boostZones['push']({'minZ':_0x2da33d,'maxZ':_0x55a495,'minX':-_0x119c82/0x2,'maxX':_0x119c82/0x2})):_0x2d9d9b(0x0,0.5,_0x149732,_0x1e1ed8,0x1,0.5,_0x135b3a,!![])[_0x1f4898(0x248)]['set'](0x0,_0x32adb7,0x0);},_0x1fda3d=(_0xc3933d,_0x139049,_0x42b4f8,_0x300f30,_0x56ebc8,_0x5bef71,_0x195858,_0x4ae99f,_0x51c3fa=0x0)=>{const _0x545976=_0x587eec;_0x545976(0x20c)!==_0x545976(0x1dd)?_0x4ccc16[_0x545976(0x1e0)]({'b':_0x59b20e(_0xc3933d,_0x300f30/0x2,_0x139049,_0x42b4f8,_0x300f30,_0x56ebc8,_0x4ae99f,!![]),'x':_0xc3933d,'amp':_0x5bef71,'speed':_0x195858,'phase':_0x51c3fa}):(_0x385367=!![],_0x18b32b=0x0,_0x1c2f47(_0x545976(0x203)),_0x319e2b());},_0x4a8bba=(_0x3c7170,_0xcade0d,_0x17dcdc,_0x3b6742)=>{const _0xc99b9e=_0x587eec;_0xc99b9e(0x1d7)===_0xc99b9e(0x1d7)?_0x59b20e(0x0,0.5,_0x3c7170,_0xcade0d,0x1,0.5,_0x3b6742,!![])[_0xc99b9e(0x248)][_0xc99b9e(0x23e)](0x0,_0x17dcdc,0x0):_0x203534[_0xc99b9e(0x239)](_0x22c775,_0x56ca14[_0xc99b9e(0x204)]({'ball':_0x1e8595}));},_0x29bb8b=0xe53935,_0x46ffb7=0xfb8c00;function _0x39512a(){const _0x3a5df3=_0x587eec;_0x3a5df3(0x22e)!==_0x3a5df3(0x22e)?(_0x31f652!==_0x215909&&(_0x18cb16=_0xde010(_0x1cfec9),_0x3e5f5a=_0x3e6100),_0x903f35[_0x3a5df3(0x212)]=_0x34d583,_0x5a8d8e[_0x3a5df3(0x1ab)][_0x3a5df3(0x1e6)](0xffffff)):(clearWorld(),createBalls(),_0x4ccc16=[],_0xc61e69(0x3,-0xa,0xa,boardColor),_0x4442eb(-0xa,-0x12,0xa),_0xc61e69(-0x12,-0x38,0xa,boardColor),_0x1fda3d(0x0,-0x1a,0x4,1.6,0.6,0x3,1.6,_0x29bb8b),_0x4a8bba(-0x26,0x8,0x2,_0x29bb8b),_0x59b20e(-0x2,0.5,-0x30,0x2,0x1,0x2,_0x29bb8b),_0x59b20e(0x2,0.5,-0x34,0x2,0x1,0x2,_0x29bb8b),_0xc61e69(-0x38,-0x46,0xa,_0x46ffb7),goalZ=-0x3c);}function _0x3ee73c(){clearWorld(),createBalls(),_0x4ccc16=[],_0xc61e69(0x3,-0xc,0xa,boardColor),_0xc61e69(-0xc,-0x1e,2.4,0x90a4ae),_0x1fda3d(0x0,-0x12,1.2,1.2,0.5,0.6,0x2,_0x29bb8b),_0x1fda3d(0x0,-0x18,1.2,1.2,0.5,0.6,0x2,_0x29bb8b,Math['PI']),_0xc61e69(-0x1e,-0x21,0xa,boardColor),_0x4442eb(-0x21,-0x26,0xa),_0xc61e69(-0x26,-0x3e,0xa,boardColor),_0x4a8bba(-0x2d,0x6,2.5,_0x29bb8b),_0x4a8bba(-0x34,0x6,-2.5,_0x29bb8b),_0x1fda3d(0x0,-0x39,0x3,1.4,0.6,0x3,0x3,_0x29bb8b),_0xc61e69(-0x3e,-0x4c,0xa,_0x46ffb7),goalZ=-0x44;}const _0xc25847=buildLevel;buildLevel=function(_0x48129e){const _0x373e2f=_0x587eec;if(_0x48129e===0x62||_0x48129e===0x63){if(_0x373e2f(0x1a8)!==_0x373e2f(0x20d)){if(_0x4b1788)(_0x48129e===0x62?_0x39512a:_0x3ee73c)();return;}else{_0x179c67=_0x1582f6;try{_0x2031f3['setItem'](_0x1fc077,_0x1b90e0[_0x373e2f(0x204)]({'ball':_0x2bab15}));}catch(_0x4ba30c){}_0x58cd35();}}return _0x4ccc16=[],_0xc25847[_0x373e2f(0x1be)](this,arguments);};const _0x1c0173=startLevel;startLevel=function(_0x53bd1f){const _0x5a7511=_0x587eec;if(_0x5a7511(0x1ce)===_0x5a7511(0x231))_0x56780c=_0x1c9626(_0x81d982),_0x217afa=_0x37a6ee;else{if(_0x53bd1f>=0x62&&!_0x4b1788)return;_0x3d8ca9=_0x53bd1f>=0x62,_0x48f68f=playerCoins;const _0x390724=_0x1c0173[_0x5a7511(0x1be)](this,arguments);if(_0x3d8ca9)_0x295f94('level-title')[_0x5a7511(0x241)]=_0x53bd1f===0x62?_0x5a7511(0x242):'DEV\x20LEVEL';return _0x390724;}};const _0x4c0be9=saveGameData;saveGameData=function(..._0x180f3a){const _0x2ae964=_0x587eec;if(_0x3d8ca9&&!_0x180221(_0x2ae964(0x1ff)))playerCoins=_0x48f68f;return _0x4c0be9['apply'](this,_0x180f3a);},function _0x598455(){const _0x555724=_0x587eec;requestAnimationFrame(_0x598455);if(!_0x3d8ca9||!isPlaying)return;const _0x5acdde=performance[_0x555724(0x1da)]()/0x3e8;for(const _0x268891 of _0x4ccc16){if(_0x555724(0x210)===_0x555724(0x24c)){if(_0x134124>=0x5){_0x4b7685('dev-pass-msg')[_0x555724(0x23b)]=_0x555724(0x1b3);return;}_0x2ae473(_0x555724(0x1cb))[_0x555724(0x209)]===_0x9413d4?(_0x403599=!![],_0x10759d=0x0,_0x56f570(_0x555724(0x203)),_0x5cff8f()):(_0x490e72++,_0xac415a('dev-pass-input')[_0x555724(0x209)]='',_0x585a56(_0x555724(0x207))['textContent']=_0x555724(0x1e3)+_0x5da8f3+_0x555724(0x21d));}else{const _0x469ae1=_0x5acdde*_0x268891[_0x555724(0x1b5)]+_0x268891['phase'];_0x268891['b']['position']['x']=_0x268891['x']+Math['sin'](_0x469ae1)*_0x268891[_0x555724(0x1b1)],_0x268891['b'][_0x555724(0x1d1)]['set'](Math[_0x555724(0x20f)](_0x469ae1)*_0x268891['amp']*_0x268891[_0x555724(0x1b5)],0x0,0x0);}}}(),new MutationObserver(()=>{const _0x4ee622=_0x587eec;if(!_0x3d8ca9||_0x180221(_0x4ee622(0x1ff))===![]&&_0x180221(_0x4ee622(0x1a5)))return;if(_0x180221('clear-screen'))return;setTimeout(()=>{const _0x3f5812=_0x4ee622;_0x295f94(_0x3f5812(0x1bc))[_0x3f5812(0x23b)]=_0x3f5812(0x216);const _0x50bd95=_0x295f94(_0x3f5812(0x220));_0x50bd95[_0x3f5812(0x23b)]=_0x3f5812(0x235),_0x50bd95[_0x3f5812(0x1d9)]=()=>{const _0x33f2f1=_0x3f5812;_0x33f2f1(0x246)==='TDmxx'?(_0x39cae0(_0x33f2f1(0x1f0))['textContent']=_0x363834,_0x38a036[_0x33f2f1(0x20e)](_0x33f2f1(0x1af))[_0x33f2f1(0x245)](_0x115b17=>{const _0x156a03=_0x33f2f1,_0x5ef510=_0x115b17[_0x156a03(0x1eb)]['k']===(_0x358ad9||'off');_0x115b17[_0x156a03(0x1e9)]['background']=_0x5ef510?_0x156a03(0x1e7):_0x156a03(0x1aa),_0x115b17[_0x156a03(0x1e9)][_0x156a03(0x223)]=_0x5ef510?'#2196f3':_0x156a03(0x1c5);}),_0x18b2c1(_0x33f2f1(0x22f))[_0x33f2f1(0x23b)]=_0x123880?'次にレベルを始めるときからボールに反映されます（'+_0x330b32[_0x5e569c]+'）':_0x33f2f1(0x201)):(returnToHome(),_0x2513e4(_0x33f2f1(0x1a5)),_0x9d0592());};},0x50);})['observe'](_0x295f94(_0x587eec(0x1a5)),{'attributes':!![],'attributeFilter':[_0x587eec(0x230)]});function _0x24078e(){const _0x2f0a6f=_0x587eec;if('JAYGT'!=='QkKbt')_0x295f94('dev-coin')[_0x2f0a6f(0x23b)]=playerCoins,document['querySelectorAll'](_0x2f0a6f(0x1af))[_0x2f0a6f(0x245)](_0x193b0e=>{const _0x5e5588=_0x2f0a6f;if(_0x5e5588(0x1d6)==='ErbCC'){const _0x2c99e3=_0x193b0e[_0x5e5588(0x1eb)]['k']===(_0x2d8170||_0x5e5588(0x24e));_0x193b0e[_0x5e5588(0x1e9)]['background']=_0x2c99e3?_0x5e5588(0x1e7):_0x5e5588(0x1aa),_0x193b0e['style']['borderColor']=_0x2c99e3?'#2196f3':'#333333';}else _0x1d0dc0['error'](_0x22f9fc);}),_0x295f94('dev-ball-status')[_0x2f0a6f(0x23b)]=_0x2d8170?_0x2f0a6f(0x1dc)+_0xebd589[_0x2d8170]+'）':_0x2f0a6f(0x201);else return _0x3a9465[_0x2f0a6f(0x1c1)]()[_0x2f0a6f(0x21c)](_0x2f0a6f(0x211))['toString']()[_0x2f0a6f(0x1f7)](_0x461c35)[_0x2f0a6f(0x21c)](_0x2f0a6f(0x211));}function _0x9d0592(){const _0x1b11ca=_0x587eec;_0x3d8ca9=![],_0x24078e(),_0xd0bd11(_0x1b11ca(0x1c0));}function _0x4a34ac(){const _0xf029a6=_0x587eec;_0x295f94(_0xf029a6(0x1cb))[_0xf029a6(0x209)]='',_0x295f94(_0xf029a6(0x207))[_0xf029a6(0x23b)]='',_0xd0bd11(_0xf029a6(0x203)),_0x295f94(_0xf029a6(0x1cb))[_0xf029a6(0x225)]();}function _0x122071(){const _0x551a0f=_0x587eec;if(_0x551a0f(0x1a6)!==_0x551a0f(0x1a6))_0xf4a3[_0x551a0f(0x1e0)]({'b':_0x369547(_0x42d833,_0x45302e/0x2,_0x5a83de,_0x2c2bba,_0x1e39b3,_0x4c25e7,_0x13517e,!![]),'x':_0x5d7c4e,'amp':_0x445144,'speed':_0x3d05eb,'phase':_0x2437f2});else{if(_0x2dbee2>=0x5){if(_0x551a0f(0x219)!==_0x551a0f(0x219))return _0x55c4ca=![],_0x3218ec[_0x551a0f(0x1be)](this,_0x5a0b82);else{_0x295f94('dev-pass-msg')[_0x551a0f(0x23b)]='試行回数の上限です。ページを読み込み直してください';return;}}_0x295f94('dev-pass-input')[_0x551a0f(0x209)]===_0x5338b4?'pmepE'===_0x551a0f(0x1fc)?(_0x1c001b(),_0x37e03c(),_0x5f45ed=[],_0x43c281(0x3,-0xc,0xa,_0x2722fc),_0x269b2a(-0xc,-0x1e,2.4,0x90a4ae),_0x2d6061(0x0,-0x12,1.2,1.2,0.5,0.6,0x2,_0x4703fe),_0x5434d4(0x0,-0x18,1.2,1.2,0.5,0.6,0x2,_0x4042f8,_0x29f1fc['PI']),_0x14b18f(-0x1e,-0x21,0xa,_0x2e790d),_0x1d6db2(-0x21,-0x26,0xa),_0x102f54(-0x26,-0x3e,0xa,_0x4ac792),_0x401d65(-0x2d,0x6,2.5,_0x4b2946),_0x2c801c(-0x34,0x6,-2.5,_0x1feb14),_0x14d35e(0x0,-0x39,0x3,1.4,0.6,0x3,0x3,_0x4c754d),_0x547b34(-0x3e,-0x4c,0xa,_0x214762),_0x43bfe5=-0x44):(_0x4b1788=!![],_0x2dbee2=0x0,_0x2513e4(_0x551a0f(0x203)),_0x9d0592()):(_0x2dbee2++,_0x295f94('dev-pass-input')[_0x551a0f(0x209)]='',_0x295f94(_0x551a0f(0x207))['textContent']=_0x551a0f(0x1e3)+_0x2dbee2+_0x551a0f(0x21d));}}const _0x1f0c43=_0x295f94(_0x587eec(0x1d5));Object[_0x587eec(0x1e2)](_0x54263e)[_0x587eec(0x240)](_0x587eec(0x24e))[_0x587eec(0x245)](_0x407203=>{const _0x5373a8=_0x587eec;if(_0x5373a8(0x1cf)!==_0x5373a8(0x1f4)){const _0x49c60c=document[_0x5373a8(0x24b)](_0x5373a8(0x22a));_0x49c60c['className']=_0x5373a8(0x1e5),_0x49c60c[_0x5373a8(0x1eb)]['k']=_0x407203,_0x49c60c[_0x5373a8(0x1e9)][_0x5373a8(0x1d4)]=_0x5373a8(0x1c3),_0x49c60c[_0x5373a8(0x23c)]=_0x5373a8(0x1cd)+(_0x407203===_0x5373a8(0x24e)?_0x5373a8(0x1aa):_0xc2af60(_0x407203))+_0x5373a8(0x20a)+(_0x407203===_0x5373a8(0x24e)?_0x5373a8(0x20b):_0xebd589[_0x407203][_0x5373a8(0x202)](0x2)),_0x49c60c[_0x5373a8(0x1d9)]=()=>_0x28e24f(_0x407203===_0x5373a8(0x24e)?null:_0x407203),_0x1f0c43['appendChild'](_0x49c60c);}else{_0x2c2b36('reward-coin-text')[_0x5373a8(0x23b)]=_0x5373a8(0x216);const _0x501c1a=_0x4e2ba0(_0x5373a8(0x220));_0x501c1a[_0x5373a8(0x23b)]='🛠\x20開発者メニューへ',_0x501c1a[_0x5373a8(0x1d9)]=()=>{const _0xcbe15c=_0x5373a8;_0x278c9e(),_0x27ada1(_0xcbe15c(0x1a5)),_0x1cbe45();};}}),document['querySelectorAll'](_0x587eec(0x1ec))[_0x587eec(0x245)](_0x5bc6a1=>_0x5bc6a1[_0x587eec(0x21b)]('click',()=>_0x375a8d(_0x5bc6a1['dataset']['n']))),_0x295f94(_0x587eec(0x200))[_0x587eec(0x21b)](_0x587eec(0x247),()=>_0x375a8d(_0x295f94(_0x587eec(0x1c6))[_0x587eec(0x209)])),_0x295f94(_0x587eec(0x1d2))['addEventListener'](_0x587eec(0x247),()=>{playerCoins=0x0,saveGameData(),updateCoinUI(),_0x24078e();});const _0x8bddc4=_0x3b4849=>{const _0x1f2cd8=_0x587eec;if(_0x1f2cd8(0x1fb)!=='HabCz'){if(!_0xca0aee||_0x5f07d9(_0x1f2cd8(0x1ff))===![]&&_0x5d1068('clear-screen'))return;if(_0x5f48a2(_0x1f2cd8(0x1a5)))return;_0x4a4e26(()=>{const _0x5df573=_0x1f2cd8;_0x105150(_0x5df573(0x1bc))['textContent']=_0x5df573(0x216);const _0x5e2746=_0xee21d9(_0x5df573(0x220));_0x5e2746[_0x5df573(0x23b)]=_0x5df573(0x235),_0x5e2746[_0x5df573(0x1d9)]=()=>{const _0x16c745=_0x5df573;_0x18addc(),_0x406230(_0x16c745(0x1a5)),_0x3cc71e();};},0x50);}else _0x2513e4('dev-menu-screen'),startLevel(_0x3b4849);};_0x295f94(_0x587eec(0x229))[_0x587eec(0x21b)](_0x587eec(0x247),()=>_0x8bddc4(0x62)),_0x295f94(_0x587eec(0x226))['addEventListener'](_0x587eec(0x247),()=>_0x8bddc4(0x63)),_0x295f94('dev-close')[_0x587eec(0x21b)]('click',()=>_0x2513e4(_0x587eec(0x1c0))),_0x295f94(_0x587eec(0x205))[_0x587eec(0x21b)]('click',_0x122071),_0x295f94(_0x587eec(0x1c9))[_0x587eec(0x21b)](_0x587eec(0x247),()=>_0x2513e4(_0x587eec(0x203))),_0x295f94('dev-pass-input')[_0x587eec(0x21b)](_0x587eec(0x1b4),_0xdca0fd=>{const _0x2ceb00=_0x587eec;_0xdca0fd[_0x2ceb00(0x1de)]();if(_0xdca0fd[_0x2ceb00(0x1ea)]===_0x2ceb00(0x23d))_0x122071();else{if(_0xdca0fd[_0x2ceb00(0x1ea)]==='Escape')_0x2513e4('dev-pass-screen');}}),window[_0x587eec(0x21b)](_0x587eec(0x1b4),_0x112e79=>{const _0x320419=_0x587eec;if(_0x112e79['code']==='Escape'&&!_0x180221(_0x320419(0x1c0))){if(_0x320419(0x249)===_0x320419(0x1fe)){const _0x1b154b=_0x1922ac[_0x320419(0x24b)](_0x320419(0x22a));_0x1b154b[_0x320419(0x24d)]=_0x320419(0x1e5),_0x1b154b[_0x320419(0x1eb)]['k']=_0x190528,_0x1b154b[_0x320419(0x1e9)][_0x320419(0x1d4)]=_0x320419(0x1c3),_0x1b154b[_0x320419(0x23c)]='<span\x20class=\x22preview-ball\x22\x20style=\x22display:inline-block;\x20vertical-align:middle;\x20width:22px;\x20height:22px;\x20margin:0\x206px\x200\x200;\x20background:'+(_0xa4d2fc==='off'?'#ffffff':_0x38b218(_0x2634a7))+_0x320419(0x20a)+(_0x3a6427==='off'?_0x320419(0x20b):_0x2012f1[_0x15f602][_0x320419(0x202)](0x2)),_0x1b154b[_0x320419(0x1d9)]=()=>_0x2be8ee(_0x223d29===_0x320419(0x24e)?null:_0x3c5e1d),_0x5d420d[_0x320419(0x21a)](_0x1b154b);}else{_0x2513e4(_0x320419(0x1c0));return;}}if(!(_0x112e79[_0x320419(0x227)]&&_0x112e79[_0x320419(0x1ef)]===_0x320419(0x1e1))||_0x112e79[_0x320419(0x1b7)]||_0x112e79[_0x320419(0x1c2)]||_0x112e79[_0x320419(0x1a7)]||_0x112e79[_0x320419(0x237)])return;if(_0x112e79[_0x320419(0x22c)]&&_0x112e79[_0x320419(0x22c)][_0x320419(0x1fa)]===_0x320419(0x1f3))return;if(_0x13c5f8||!_0x180221(_0x320419(0x203))||!_0x180221(_0x320419(0x1c0)))return;if(_0x180221('opening-screen')&&_0x180221(_0x320419(0x217)))return;_0x112e79['preventDefault'](),_0x4b1788?_0x9d0592():_0x4a34ac();});})());
 </script>
+<!-- ===== ver.3.00 超進化モジュール（既存コードは変更せず、あとから機能を足す方式） ===== -->
+<style>
+#v3-card{background:#fff;border:2px solid #333;border-radius:16px;padding:8px 16px;margin:4px 0 10px;min-width:260px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+#v3-card .rk{font-size:13px;color:#666;margin:2px 0 5px}
+.v3-bar{height:10px;background:#e0e0e0;border-radius:6px;overflow:hidden}
+.v3-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00c6ff,#2196f3);transition:width .4s}
+#v3-screen,#v3-daily{z-index:25}
+#v3-daily{z-index:35}
+.v3-tabs{display:flex;gap:8px;margin-bottom:10px}
+.v3-tab{border:2px solid #333;background:#fff;border-radius:20px;padding:6px 16px;font-weight:bold;cursor:pointer;font-size:14px}
+.v3-tab.on{background:#2196f3;border-color:#2196f3;color:#fff}
+.v3-ach{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #e5e5e5;font-size:14px}
+.v3-ach.lock{opacity:.45}
+.v3-ach b{display:block}
+.v3-ach small{color:#666}
+.v3-ach .rw{margin-left:auto;white-space:nowrap;font-weight:bold;color:#f57f17;font-size:13px}
+.v3-row{display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #e5e5e5;font-size:15px}
+#v3-toasts{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.v3-toast{background:#212121;color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:v3in .3s ease}
+@keyframes v3in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+#v3-hud{position:fixed;right:12px;bottom:10px;z-index:5;display:none;background:rgba(255,255,255,.85);border-radius:12px;padding:6px 12px;font-size:13px;color:#333;min-width:130px;pointer-events:none}
+#v3-hud .sp{font-size:20px;font-weight:bold}
+.v3-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0;max-width:430px;width:92%}
+.v3-day{background:#fff;border:2px solid #ddd;border-radius:10px;padding:6px 2px;text-align:center;font-size:12px}
+.v3-day.cur{border-color:#2196f3;background:#e3f2fd}
+.v3-day.done{background:#fff9c4;border-color:#fbc02d}
+#v3-clear-extra{font-size:18px;font-weight:bold;color:#2196f3;margin:0 0 12px}
+#v3-data-box{width:100%;box-sizing:border-box;height:90px;font-size:11px}
+</style>
+<div id="v3-toasts"></div>
+<div id="v3-hud"><div class="sp"><span id="v3-spd">0</span> km/h</div><div class="v3-bar"><i id="v3-prog"></i></div><div style="font-size:11px;color:#666;margin-top:2px">ゴールまで <span id="v3-pp">0</span>%</div></div>
+<div id="v3-screen" class="overlay hidden">
+    <h1>🏅 実績・記録</h1>
+    <div class="v3-tabs"><button class="v3-tab on" data-t="ach">実績</button><button class="v3-tab" data-t="rec">記録</button><button class="v3-tab" data-t="data">データ</button></div>
+    <div class="sub-container" id="v3-body"></div>
+    <button class="btn" id="v3-close">◀ タイトルに戻る</button>
+</div>
+<div id="v3-daily" class="overlay hidden">
+    <h1>🎁 ログインボーナス</h1>
+    <p id="v3-daily-msg"></p>
+    <div class="v3-days" id="v3-days"></div>
+    <div style="display:flex;gap:10px"><button class="btn" id="v3-claim" style="background:#4caf50;color:#fff">受け取る</button><button class="btn" id="v3-daily-close">閉じる</button></div>
+</div>
+<script>
+(() => {
+    'use strict';
+    const KEY = 'corocoro_v3';
+    const $ = (id) => document.getElementById(id);
+    const isHid = (id) => !$(id) || $(id).classList.contains('hidden');
+    const show = (id) => $(id) && $(id).classList.remove('hidden');
+    const hide = (id) => $(id) && $(id).classList.add('hidden');
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const DEF = { xp: 0, clears: 0, cleared: {}, pb: {}, pbCount: 0, playSec: 0, maxSpeed: 0, daily: { last: '', streak: 0 }, ach: {}, hud: true };
+
+    let D;
+    try { D = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { D = Object.assign({}, DEF); }
+    D.daily = Object.assign({ last: '', streak: 0 }, D.daily);
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+
+    // 既存のベストタイム記録を引き継ぐ
+    try {
+        const b = JSON.parse(localStorage.getItem('corocoro_best_v2') || '{}');
+        Object.keys(b).forEach((k) => { if (typeof b[k] === 'number' && typeof D.pb[k] !== 'number') D.pb[k] = b[k]; });
+    } catch (e) {}
+
+    // ---- コイン付与（4倍キャンペーン中は既存ロジックが4倍にするので、4で割って渡す）----
+    const campaignOn = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t >= new Date(2026, 10, 15) && t < new Date(2026, 11, 2); };
+    function grant(n) {
+        try {
+            playerCoins = Math.min(999999999, playerCoins + (campaignOn() ? Math.floor(n / 4) : n));
+            saveGameData(); updateCoinUI();
+        } catch (e) {}
+    }
+
+    // ---- トースト ----
+    function toast(msg) {
+        const el = document.createElement('div');
+        el.className = 'v3-toast'; el.textContent = msg;
+        $('v3-toasts').appendChild(el);
+        setTimeout(() => el.remove(), 3600);
+    }
+
+    // ---- レベル・ランク ----
+    const need = (lv) => 100 + 50 * (lv - 1);
+    function lvOf(xp) { let lv = 1, x = xp; while (x >= need(lv)) { x -= need(lv); lv++; } return { lv, cur: x, need: need(lv) }; }
+    const RANKS = ['ビギナー', 'ルーキー', 'ランナー', 'ローラー', 'スピードスター', 'マスター', 'レジェンド'];
+    const rankOf = (lv) => RANKS[Math.min(Math.floor((lv - 1) / 3), RANKS.length - 1)];
+
+    // ---- 実績 ----
+    const ALL = [1, 2, 3, 4, 5, 6, 7];
+    const ACH = [
+        ['first', '🎯 はじめの一歩', '初めてレベルをクリアする', 40, () => D.clears >= 1],
+        ['c10', '🔟 ベテラン', '合計10回クリアする', 80, () => D.clears >= 10],
+        ['c50', '🏅 ローリングマスター', '合計50回クリアする', 200, () => D.clears >= 50],
+        ['lv3', '🥉 中級者', 'LV.3をクリアする', 40, () => D.cleared[3]],
+        ['lv7', '🏆 最終ステージ', 'LV.7をクリアする', 100, () => D.cleared[7]],
+        ['all', '🌈 全レベル制覇', 'LV.1〜7をすべてクリアする', 200, () => ALL.every((i) => D.cleared[i])],
+        ['pb5', '⚡ 記録更新の鬼', '自己ベストを5回更新する', 80, () => D.pbCount >= 5],
+        ['rich', '💰 お金持ち', '所持コインが1000以上になる', 100, () => typeof playerCoins === 'number' && playerCoins >= 1000],
+        ['play10', '⏱ じっくり派', '累計プレイ時間10分', 60, () => D.playSec >= 600],
+        ['st3', '📅 3日連続', '3日連続でログインする', 60, () => D.daily.streak >= 3],
+        ['st7', '🔥 7日連続', '7日連続でログインする', 160, () => D.daily.streak >= 7],
+        ['plv5', '⭐ プレイヤーLv.5', 'プレイヤーレベル5に到達する', 100, () => lvOf(D.xp).lv >= 5]
+    ];
+    function checkAch() {
+        let changed = false;
+        ACH.forEach(([id, name, , rw, ok]) => {
+            if (D.ach[id]) return;
+            let pass = false; try { pass = !!ok(); } catch (e) {}
+            if (!pass) return;
+            D.ach[id] = Date.now(); changed = true;
+            toast('🏅 実績解除「' + name.replace(/^\S+\s/, '') + '」 +' + rw + 'コイン');
+            grant(rw);
+        });
+        if (changed) { save(); renderCard(); }
+    }
+
+    // ---- タイトル画面のプレイヤーカード＆ボタン ----
+    const opening = $('opening-screen');
+    const ver = opening.querySelector('ver'); if (ver) ver.textContent = 'ver.3.00';
+    const card = document.createElement('div'); card.id = 'v3-card';
+    $('campaign-banner').insertAdjacentElement('afterend', card);
+    function renderCard() {
+        const l = lvOf(D.xp);
+        card.innerHTML = '<div class="rk">Lv.' + l.lv + '　' + rankOf(l.lv) + '</div><div class="v3-bar"><i style="width:' + Math.round(l.cur / l.need * 100) + '%"></i></div><div style="font-size:11px;color:#888;margin-top:3px">次のレベルまで ' + (l.need - l.cur) + ' XP</div>';
+    }
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px';
+    row.innerHTML = '<button class="btn" id="v3-open" style="font-size:16px;padding:10px 20px">🏅 実績・記録</button><button class="btn" id="v3-dopen" style="font-size:16px;padding:10px 20px">🎁 ログインボーナス</button>';
+    opening.appendChild(row);
+
+    // ---- 実績・記録画面 ----
+    let tab = 'ach';
+    const fmtT = (s) => Math.floor(s / 60) + '分' + String(Math.floor(s % 60)).padStart(2, '0') + '秒';
+    function renderBody() {
+        const b = $('v3-body');
+        document.querySelectorAll('.v3-tab').forEach((t) => t.classList.toggle('on', t.dataset.t === tab));
+        if (tab === 'ach') {
+            const n = ACH.filter((a) => D.ach[a[0]]).length;
+            b.innerHTML = '<p style="margin:0 0 6px;font-weight:bold">解除 ' + n + ' / ' + ACH.length + '</p>' + ACH.map(([id, name, desc, rw]) =>
+                '<div class="v3-ach ' + (D.ach[id] ? '' : 'lock') + '"><div><b>' + name + '</b><small>' + desc + '</small></div><span class="rw">' + (D.ach[id] ? '✅ 達成' : '🪙 +' + rw) + '</span></div>').join('');
+        } else if (tab === 'rec') {
+            const l = lvOf(D.xp);
+            let h = '<div class="v3-row"><span>プレイヤーレベル</span><b>Lv.' + l.lv + '（' + rankOf(l.lv) + '）</b></div>' +
+                '<div class="v3-row"><span>合計クリア回数</span><b>' + D.clears + ' 回</b></div>' +
+                '<div class="v3-row"><span>累計プレイ時間</span><b>' + fmtT(D.playSec) + '</b></div>' +
+                '<div class="v3-row"><span>最高スピード</span><b>' + Math.round(D.maxSpeed * 3.6) + ' km/h</b></div>' +
+                '<div class="v3-row"><span>ログイン連続日数</span><b>' + D.daily.streak + ' 日</b></div>' +
+                '<p style="margin:12px 0 4px;font-weight:bold">🏆 レベル別ベストタイム</p>';
+            ALL.forEach((i) => { h += '<div class="v3-row"><span>LV.' + i + '（' + (D.cleared[i] || 0) + '回クリア）</span><b>' + (typeof D.pb[i] === 'number' ? D.pb[i].toFixed(2) + ' 秒' : '—') + '</b></div>'; });
+            b.innerHTML = h;
+        } else {
+            b.innerHTML = '<p style="margin:0 0 8px;font-size:13px">セーブデータをテキストにして保存すると、別の端末やブラウザへ引っ越しできます。</p>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" id="v3-exp" style="font-size:14px;padding:8px 16px">📤 書き出す</button><button class="btn" id="v3-imp" style="font-size:14px;padding:8px 16px">📥 読み込む</button></div>' +
+                '<textarea id="v3-data-box" placeholder="書き出したテキストをここに貼り付けて「読み込む」"></textarea>';
+            $('v3-exp').onclick = exportData; $('v3-imp').onclick = importData;
+        }
+    }
+    function exportData() {
+        const o = {};
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (/^corocoro_/.test(k) && k !== 'corocoro_dev_v2') o[k] = localStorage.getItem(k);
+        }
+        const box = $('v3-data-box'); box.value = JSON.stringify(o); box.select();
+        try { navigator.clipboard.writeText(box.value).then(() => toast('📋 コピーしました'), () => {}); } catch (e) {}
+        toast('📤 書き出しました');
+    }
+    function importData() {
+        const box = $('v3-data-box');
+        try {
+            if (box.value.length > 300000) throw 0;
+            const o = JSON.parse(box.value);
+            const ks = Object.keys(o).filter((k) => /^corocoro_/.test(k) && k !== 'corocoro_dev_v2' && typeof o[k] === 'string');
+            if (!ks.length) throw 0;
+            if (!confirm('いまのデータを上書きして読み込みます。よろしいですか？')) return;
+            ks.forEach((k) => localStorage.setItem(k, o[k]));
+            location.reload();
+        } catch (e) { toast('⚠️ 読み込めませんでした。テキストを確認してください'); }
+    }
+    $('v3-open').onclick = () => { hide('opening-screen'); show('v3-screen'); tab = 'ach'; renderBody(); };
+    $('v3-close').onclick = () => { hide('v3-screen'); show('opening-screen'); };
+    document.querySelectorAll('.v3-tab').forEach((t) => { t.onclick = () => { tab = t.dataset.t; renderBody(); }; });
+    window.addEventListener('keydown', (e) => { if (e.code === 'Escape' && !isHid('v3-screen')) { hide('v3-screen'); show('opening-screen'); } });
+
+    // ---- デイリーログインボーナス ----
+    const DAYR = [20, 40, 60, 80, 100, 120, 200];
+    const ymd = (d) => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    const today = () => ymd(new Date());
+    const yest = () => { const d = new Date(); d.setDate(d.getDate() - 1); return ymd(d); };
+    function nextStreak() { return D.daily.last === yest() ? D.daily.streak + 1 : (D.daily.last === today() ? D.daily.streak : 1); }
+    function renderDaily() {
+        const claimed = D.daily.last === today();
+        const st = claimed ? D.daily.streak : nextStreak();
+        const cur = ((st - 1) % 7) + 1;
+        $('v3-daily-msg').textContent = claimed ? '今日は受け取り済みです。また明日！（連続 ' + D.daily.streak + ' 日）' : '連続 ' + st + ' 日目のボーナスを受け取ろう！';
+        $('v3-days').innerHTML = DAYR.map((r, i) => '<div class="v3-day ' + (i + 1 < cur || (claimed && i + 1 === cur) ? 'done' : (i + 1 === cur ? 'cur' : '')) + '">' + (i + 1) + '日目<br>🪙' + r + '</div>').join('');
+        $('v3-claim').disabled = claimed; $('v3-claim').style.opacity = claimed ? .4 : 1;
+    }
+    $('v3-claim').onclick = () => {
+        if (D.daily.last === today()) return;
+        D.daily.streak = nextStreak(); D.daily.last = today();
+        const r = DAYR[(D.daily.streak - 1) % 7];
+        save(); grant(r); toast('🎁 ログインボーナス +' + r + 'コイン');
+        renderDaily(); checkAch();
+    };
+    $('v3-dopen').onclick = () => { renderDaily(); show('v3-daily'); };
+    $('v3-daily-close').onclick = () => hide('v3-daily');
+    let dailyShown = false;
+
+    // ---- クリア検知（経験値・星・実績）----
+    let counted = false;
+    new MutationObserver(() => {
+        if (isHid('clear-screen')) { counted = false; return; }
+        if (counted) return; counted = true;
+        try { onClear(); } catch (e) { console.error(e); }
+    }).observe($('clear-screen'), { attributes: true, attributeFilter: ['class'] });
+    function onClear() {
+        if (isMultiplayer || !currentLevel || currentLevel >= 98) return;
+        const lv = currentLevel, t = Math.round(Number(elapsedTime) * 100) / 100;
+        if (!isFinite(t) || t <= 0) return;
+        const prev = D.pb[lv], first = typeof prev !== 'number', isNew = first || t < prev;
+        if (isNew) { if (!first) D.pbCount++; D.pb[lv] = t; }
+        D.clears++; D.cleared[lv] = (D.cleared[lv] || 0) + 1;
+        const gain = 20 + lv * 10 + (isNew ? 30 : 0);
+        const b4 = lvOf(D.xp).lv; D.xp += gain; const l = lvOf(D.xp);
+        const stars = first ? 2 : isNew ? 3 : (t <= prev * 1.15 ? 2 : 1);
+        let el = $('v3-clear-extra');
+        if (!el) { el = document.createElement('p'); el.id = 'v3-clear-extra'; $('reward-coin-text').insertAdjacentElement('afterend', el); }
+        el.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars) + '　+' + gain + ' XP　Lv.' + l.lv;
+        save();
+        if (l.lv > b4) { toast('⬆️ プレイヤーレベル ' + l.lv + ' に上がった！ +' + (20 * l.lv) + 'コイン'); grant(20 * l.lv); }
+        checkAch(); renderCard();
+    }
+
+    // ---- プレイ時間・タイトル表示時の処理 ----
+    let tick = 0;
+    setInterval(() => {
+        if (typeof isPlaying !== 'undefined' && isPlaying && !isHid('game-ui') === true) D.playSec++;
+        if (++tick % 10 === 0) { save(); checkAch(); }
+    }, 1000);
+    new MutationObserver(() => {
+        if (isHid('opening-screen')) return;
+        renderCard();
+        if (!dailyShown && D.daily.last !== today() && isHid('v3-daily')) { dailyShown = true; renderDaily(); show('v3-daily'); }
+    }).observe(opening, { attributes: true, attributeFilter: ['class'] });
+
+    // ---- ゲーム中HUD（スピードメーター＆ゴールまでの進み具合）----
+    let lastBody = null, startZ = 0, runMax = 0;
+    (function loop() {
+        requestAnimationFrame(loop);
+        let on = false;
+        try {
+            on = D.hud && !isHid('game-ui') === true && !isMultiplayer && typeof ballBody !== 'undefined' && ballBody && isPlaying;
+            if (on) {
+                if (ballBody !== lastBody) { lastBody = ballBody; startZ = ballBody.position.z; runMax = 0; }
+                const v = ballBody.velocity, sp = Math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
+                if (sp > runMax) runMax = sp;
+                if (sp > D.maxSpeed) D.maxSpeed = sp;
+                const span = startZ - goalZ, p = span > 0 ? Math.max(0, Math.min(1, (startZ - ballBody.position.z) / span)) : 0;
+                $('v3-spd').textContent = Math.round(sp * 3.6);
+                $('v3-prog').style.width = Math.round(p * 100) + '%';
+                $('v3-pp').textContent = Math.round(p * 100);
+            }
+        } catch (e) { on = false; }
+        $('v3-hud').style.display = on ? 'block' : 'none';
+    })();
+
+    // ---- 設定画面にHUD切り替えを追加 ----
+    const sc = document.querySelector('#settings-screen .sub-container');
+    if (sc) {
+        const g = document.createElement('div'); g.className = 'setting-group';
+        g.innerHTML = '<h3>📊 6. ゲーム中の表示</h3><div class="setting-row"><span>スピードメーター・進行バー</span><input type="checkbox" id="v3-hud-chk"></div>';
+        sc.appendChild(g);
+        const chk = $('v3-hud-chk'); chk.checked = !!D.hud;
+        chk.addEventListener('change', () => { D.hud = chk.checked; save(); });
+    }
+
+    // ---- ニュースに追記 ----
+    const nb = document.querySelector('#news-screen .news-box');
+    if (nb) nb.insertAdjacentHTML('afterbegin', '<div class="news-item"><div class="news-date">2026.11.24</div><div class="news-title">&lt;重要&gt; ver.3.00 超進化アップデート！</div><div class="news-text">実績システム、プレイヤーレベル＆ランク、ログインボーナス、スピードメーター、クリア時の星評価、記録一覧、セーブデータの引っ越し機能を追加しました！</div></div>');
+
+    renderCard();
+    window.__v3 = { get D() { return D; }, save, renderCard, toast, lvOf, ACH, grant };
+})();
+</script>
+
+<!-- ===== ver.3.01 開発者メニュー進化モジュール ===== -->
+<style>
+#dev-dbg{position:fixed;left:8px;top:8px;z-index:7;display:none;background:rgba(0,0,0,.72);color:#9f9;font:11px/1.45 monospace;padding:6px 10px;border-radius:8px;pointer-events:none;white-space:pre}
+.dev2-grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.dev2-grid .btn{font-size:13px;padding:7px 12px;margin:0}
+.dev2-row{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13px;margin-top:8px}
+.dev2-row input[type=range]{width:46%}
+</style>
+<div id="dev-dbg"></div>
+<script>
+(() => {
+    'use strict';
+    const $ = (id) => document.getElementById(id);
+    const menu = $('dev-menu-screen');
+    const box = menu && menu.querySelector('.sub-container');
+    if (!box) return;
+    const V = () => window.__v3;
+    const say = (m) => { try { V().toast(m); } catch (e) { alert(m); } };
+    const hideEl = (id) => { const e = $(id); if (e) e.classList.add('hidden'); };
+    const closeMenu = () => hideEl('dev-menu-screen');
+
+    // 通常プレイに開発者設定が残らないよう、範囲外の感度は初期化
+    try { if (!(gameSettings.sensitivity >= 0.5 && gameSettings.sensitivity <= 2)) gameSettings.sensitivity = 1; } catch (e) {}
+
+    const sec = (title, html) => {
+        const g = document.createElement('div'); g.className = 'setting-group';
+        g.innerHTML = '<h3>' + title + '</h3>' + html;
+        box.appendChild(g); return g;
+    };
+
+    // 4. レベルジャンプ
+    sec('🚀 4. レベルジャンプ', '<div class="dev2-grid">' + [1, 2, 3, 4, 5, 6, 7].map((n) => '<button class="btn" data-lv="' + n + '">LV.' + n + '</button>').join('') + '</div><div class="dev2-grid" style="margin-top:6px"><button class="btn" id="dev2-warp">🏁 ゴールへワープ（プレイ中）</button><button class="btn" id="dev2-restart">🔄 今のレベルをやり直す</button></div>');
+    box.querySelectorAll('[data-lv]').forEach((b) => b.addEventListener('click', () => {
+        isMultiplayer = false; closeMenu(); ['clear-screen', 'pause-screen', 'home-screen', 'opening-screen'].forEach(hideEl);
+        startLevel(Number(b.dataset.lv));
+    }));
+    $('dev2-warp').addEventListener('click', () => {
+        if (!isPlaying || typeof ballBody === 'undefined' || !ballBody) { say('⚠️ ゲーム中にShift+Dでメニューを開いて使ってください'); return; }
+        closeMenu();
+        ballBody.position.set(0, 2, goalZ - 1);
+        ballBody.velocity.set(0, 0, 0); ballBody.angularVelocity.set(0, 0, 0);
+    });
+    $('dev2-restart').addEventListener('click', () => {
+        if (!currentLevel) { say('⚠️ まだレベルを開始していません'); return; }
+        isMultiplayer = false; closeMenu(); ['clear-screen', 'pause-screen'].forEach(hideEl);
+        startLevel(currentLevel);
+    });
+
+    // 5. 物理・操作チューニング
+    const g5 = sec('⚙️ 5. 物理・操作チューニング',
+        '<div class="dev2-row">重力 <input type="range" id="dev2-grav" min="0" max="40" step="0.5" value="9.8"> <b id="dev2-grav-v">9.8</b></div>' +
+        '<div class="dev2-grid" style="margin-top:6px"><button class="btn" data-g="1.6">🌙 月</button><button class="btn" data-g="9.8">🌍 通常</button><button class="btn" data-g="25">🪨 重い</button><button class="btn" data-g="0">🛰 無重力</button></div>' +
+        '<div class="dev2-row">操作感度 <input type="range" id="dev2-sens" min="0.5" max="5" step="0.1" value="1"> <b id="dev2-sens-v">1.0</b></div>' +
+        '<div class="dev2-grid" style="margin-top:6px"><button class="btn" id="dev2-reset-phys">↩ 物理・感度を初期化</button></div>' +
+        '<p style="font-size:12px;margin:8px 0 0">※ 重力はページを再読み込みするまで保持されます</p>');
+    const setGrav = (v) => { try { world.gravity.set(0, -v, 0); } catch (e) {} $('dev2-grav').value = v; $('dev2-grav-v').textContent = v; };
+    const setSens = (v) => { try { gameSettings.sensitivity = v; } catch (e) {} $('dev2-sens').value = v; $('dev2-sens-v').textContent = Number(v).toFixed(1); };
+    $('dev2-grav').addEventListener('input', (e) => setGrav(Number(e.target.value)));
+    $('dev2-sens').addEventListener('input', (e) => setSens(Number(e.target.value)));
+    g5.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => setGrav(Number(b.dataset.g))));
+    $('dev2-reset-phys').addEventListener('click', () => { setGrav(9.8); setSens(1); say('↩ 初期化しました'); });
+    menu.addEventListener('transitionstart', () => {});
+    // メニューを開くたびに現在値へ同期
+    new MutationObserver(() => {
+        if (menu.classList.contains('hidden')) return;
+        try { $('dev2-grav').value = -world.gravity.y; $('dev2-grav-v').textContent = (-world.gravity.y).toFixed(1); setSens(gameSettings.sensitivity); } catch (e) {}
+    }).observe(menu, { attributes: true, attributeFilter: ['class'] });
+
+    // 6. データ操作
+    sec('🗂 6. データ操作',
+        '<div class="dev2-grid"><button class="btn" data-xp="100">+100 XP</button><button class="btn" data-xp="1000">+1,000 XP</button><button class="btn" id="dev2-allach">🏅 実績を全解除</button><button class="btn" id="dev2-noach">実績リセット</button></div>' +
+        '<div class="dev2-grid" style="margin-top:6px"><button class="btn" id="dev2-daily">🎁 ログインボーナス再受取</button><button class="btn" id="dev2-shop">🛒 ショップ全解放</button><button class="btn" id="dev2-rec">🗑 ベスト記録リセット</button></div>');
+    box.querySelectorAll('[data-xp]').forEach((b) => b.addEventListener('click', () => {
+        const d = V().D; const b4 = V().lvOf(d.xp).lv; d.xp += Number(b.dataset.xp); V().save(); V().renderCard();
+        say('+' + b.dataset.xp + ' XP（Lv.' + b4 + ' → Lv.' + V().lvOf(d.xp).lv + '）');
+    }));
+    $('dev2-allach').addEventListener('click', () => { const d = V().D; V().ACH.forEach((a) => { if (!d.ach[a[0]]) d.ach[a[0]] = Date.now(); }); V().save(); say('🏅 全実績を解除しました（コイン報酬なし）'); });
+    $('dev2-noach').addEventListener('click', () => { V().D.ach = {}; V().save(); say('実績をリセットしました'); });
+    $('dev2-daily').addEventListener('click', () => { V().D.daily.last = ''; V().save(); say('🎁 次にタイトルへ戻ると再度受け取れます'); });
+    $('dev2-shop').addEventListener('click', () => {
+        try { shopItems.forEach((s) => { s.owned = true; }); saveGameData(); renderShop(); say('🛒 全スキンを解放しました'); } catch (e) { say('⚠️ 失敗しました'); }
+    });
+    $('dev2-rec').addEventListener('click', () => {
+        if (!confirm('ベストタイムと記録を消します。よろしいですか？')) return;
+        V().D.pb = {}; V().D.cleared = {}; V().D.clears = 0; V().D.pbCount = 0; V().save();
+        try { localStorage.removeItem('corocoro_best_v2'); } catch (e) {}
+        say('🗑 ベスト記録をリセットしました');
+    });
+
+    // 7. デバッグ表示
+    sec('🔍 7. デバッグ表示', '<div class="dev2-row"><label><input type="checkbox" id="dev2-dbg"> FPS・座標・速度をゲーム画面に表示</label></div>');
+    let dbgOn = false, frames = 0, fps = 0, last = performance.now();
+    $('dev2-dbg').addEventListener('change', (e) => { dbgOn = e.target.checked; if (!dbgOn) $('dev-dbg').style.display = 'none'; });
+    (function loop() {
+        requestAnimationFrame(loop);
+        frames++; const n = performance.now();
+        if (n - last >= 500) { fps = Math.round(frames * 1000 / (n - last)); frames = 0; last = n; }
+        if (!dbgOn) return;
+        const el = $('dev-dbg'); let t = 'FPS ' + fps;
+        try {
+            t += '\nLEVEL ' + currentLevel + '  goalZ ' + goalZ + '\nTIME ' + Number(elapsedTime).toFixed(2) + '  playing ' + isPlaying;
+            if (ballBody) {
+                const p = ballBody.position, v = ballBody.velocity;
+                t += '\nPOS ' + p.x.toFixed(1) + ', ' + p.y.toFixed(1) + ', ' + p.z.toFixed(1) + '\nVEL ' + v.x.toFixed(1) + ', ' + v.y.toFixed(1) + ', ' + v.z.toFixed(1);
+            }
+            t += '\nGRAV ' + (-world.gravity.y).toFixed(1) + '  SENS ' + Number(gameSettings.sensitivity).toFixed(1);
+        } catch (e) {}
+        el.textContent = t; el.style.display = 'block';
+    })();
+
+    // ニュース・バージョン
+    const ver = document.querySelector('#opening-screen ver'); if (ver) ver.textContent = 'ver.3.01';
+})();
+</script>
+
 </body>
 </html>
